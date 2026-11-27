@@ -4,6 +4,7 @@ export interface GravityDockAPI {
     registerExporters: (exporters: any[]) => void;
     registerThemeSections: (sections: any[]) => void;
     emitEvent: (nodeId: string) => void;
+    progress?: (current: number, total: number, label?: string, detail?: string) => void;
     
     onEvaluateNode: (callback: (args: { typeId: string, inputs: Record<string, any>, properties: Record<string, any> }) => Promise<any>) => void;
 
