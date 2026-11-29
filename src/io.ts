@@ -36,4 +36,7 @@ export type CoreIOType =
     | 'core:location-array'
     | 'core:typed-record'
     | 'core:typed-record-array'
-    | 'core:query-render';
+    | 'core:query-render'
+    | 'core:query-render-array'
+    | 'core:image'
+    | 'core:image-array';

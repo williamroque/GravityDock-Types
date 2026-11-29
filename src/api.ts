@@ -1,3 +1,30 @@
+export interface FreeNoteCellData {
+    id: string;
+    kind: string;
+    contentJson: any;
+    attachmentPath?: string;
+    decodedImage?: any;
+}
+
+export interface FreeNoteData {
+    note: {
+        id: string;
+        title: string;
+        project_id?: string | null;
+    };
+    cells: FreeNoteCellData[];
+}
+
+export interface NativeDecodedImage {
+    width: number;
+    height: number;
+    channels: 1 | 2 | 3 | 4;
+    dtype: string;
+    data: Uint8Array | ArrayBuffer;
+    exif?: Record<string, unknown>;
+    format?: string;
+}
+
 export interface GravityDockAPI {
     registerNodes: (nodes: any[]) => void;
     registerPreviewers: (previewers: any[]) => void;
@@ -43,6 +70,11 @@ export interface GravityDockAPI {
         getRecord?: (id: string) => Promise<any | null>;
         getRecordById?: (id: string) => Promise<any | null>;
         createRecord?: (templateIdOrAlias: string, projectId: string | null, record: any) => Promise<any>;
+        getFreeNote?: (noteId: string) => Promise<FreeNoteData | null>;
         watchTemplate: (templateIdOrAlias: string, callback: (event: { action: 'created' | 'updated' | 'deleted' | 'changed'; templateId: string; templateAlias?: string; recordId?: string }) => void) => () => void;
+    };
+
+    image?: {
+        decodeNative: (payload: { bytes?: Uint8Array | ArrayBuffer; path?: string; extension?: string }) => Promise<NativeDecodedImage | null>;
     };
 }

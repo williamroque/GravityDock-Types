@@ -17,4 +17,14 @@ export type {
     DependencyValidationResult
 } from './file';
 export type { RendererDefinition, InteractiveFrontendDefinition } from './registry';
-export type { GravityDockAPI } from './api';
+export type { GravityDockAPI, FreeNoteData, FreeNoteCellData, NativeDecodedImage } from './api';
+export type {
+    PixelDType,
+    PixelBuffer,
+    ColorModel,
+    FitsCard,
+    FitsMeta,
+    ImageMeta,
+    TRImage,
+    ImageRef
+} from './image';
