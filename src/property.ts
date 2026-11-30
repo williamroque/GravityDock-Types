@@ -32,6 +32,8 @@ export interface DynamicInputDefinition {
     baseName: string;
     acceptsType: string | string[];
     preserveStaticInputs?: boolean;
+    countProperty?: string;
+    minCount?: number;
 }
 
 export interface DynamicOutputDefinition {

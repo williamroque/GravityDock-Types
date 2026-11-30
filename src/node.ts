@@ -44,18 +44,28 @@ export abstract class BaseNode implements NodeDefinition {
 
     getInputs(data?: Record<string, unknown>, connections?: any[]): InputDefinition[] {
         if (this.dynamicInputs && this.dynamicInputs.baseName) {
-            const inbound = (connections || []).filter((c: any) => c.targetHandle && c.targetHandle.startsWith(this.dynamicInputs!.baseName + ' '));
-            let maxIndex = 0;
-            inbound.forEach((c: any) => {
-                const match = c.targetHandle.match(new RegExp(this.dynamicInputs!.baseName.trim() + ' (\\d+)'));
-                if (match) {
-                    const idx = parseInt(match[1], 10);
-                    if (idx > maxIndex) maxIndex = idx;
-                }
-            });
             const res: InputDefinition[] = [];
-            for (let i = 1; i <= maxIndex + 1; i++) {
-                res.push({ name: `${this.dynamicInputs.baseName} ${i}`, acceptsType: this.dynamicInputs.acceptsType || 'any' });
+            if (this.dynamicInputs.countProperty) {
+                const minCount = Math.max(1, Math.floor(this.dynamicInputs.minCount ?? 1));
+                const propDef = this.properties?.find(p => p.name === this.dynamicInputs!.countProperty);
+                const rawCount = data?.[this.dynamicInputs.countProperty] ?? propDef?.defaultValue ?? minCount;
+                const count = Math.max(minCount, Math.floor(Number(rawCount) || minCount));
+                for (let i = 1; i <= count; i++) {
+                    res.push({ name: `${this.dynamicInputs.baseName} ${i}`, acceptsType: this.dynamicInputs.acceptsType || 'any' });
+                }
+            } else {
+                const inbound = (connections || []).filter((c: any) => c.targetHandle && c.targetHandle.startsWith(this.dynamicInputs!.baseName + ' '));
+                let maxIndex = 0;
+                inbound.forEach((c: any) => {
+                    const match = c.targetHandle.match(new RegExp(this.dynamicInputs!.baseName.trim() + ' (\\d+)'));
+                    if (match) {
+                        const idx = parseInt(match[1], 10);
+                        if (idx > maxIndex) maxIndex = idx;
+                    }
+                });
+                for (let i = 1; i <= maxIndex + 1; i++) {
+                    res.push({ name: `${this.dynamicInputs.baseName} ${i}`, acceptsType: this.dynamicInputs.acceptsType || 'any' });
+                }
             }
             if (this.dynamicInputs.preserveStaticInputs) {
                 return [...this.inputs, ...res];
