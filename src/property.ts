@@ -26,6 +26,8 @@ export interface OutputDefinition {
     name: string;
     label?: string;
     outputType: string;
+    inferFromInput?: string;
+    inferElementFromInput?: string;
 }
 
 export interface DynamicInputDefinition {
