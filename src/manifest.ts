@@ -33,7 +33,8 @@ export type PackagePermission =
     | 'clipboard:read'
     | 'clipboard:write'
     | 'query'
-    | 'query:read';
+    | 'query:read'
+    | 'shell:exec';
 
 export interface IOTypeRegistration {
     id: string;

@@ -25,6 +25,35 @@ export interface NativeDecodedImage {
     format?: string;
 }
 
+export interface ShellRunOptions {
+    program: string;
+    args?: string[];
+    cwd?: string;
+    env?: Record<string, string>;
+    stdin?: string;
+    shell?: boolean | string;
+    nodeId?: string;
+    displayCommand?: string;
+}
+
+export interface ShellChunkEvent {
+    runId: string;
+    nodeId?: string;
+    stream: 'stdout' | 'stderr';
+    text: string;
+}
+
+export interface ShellRunResult {
+    stdout: string;
+    stderr: string;
+    rawStdout: string;
+    rawStderr: string;
+    exitCode: number | null;
+    success: boolean;
+    durationMs: number;
+    aborted?: boolean;
+}
+
 export interface GravityDockAPI {
     registerNodes: (nodes: any[]) => void;
     registerPreviewers: (previewers: any[]) => void;
@@ -50,6 +79,7 @@ export interface GravityDockAPI {
         unwatch: (watchId: string) => Promise<void>;
         onWatchEvent: (callback: (watchId: string, eventName: string, path: string) => void) => () => void;
         getHomeDir?: () => Promise<string>;
+        getTempDir?: (namespace?: string, replaceDir?: string) => Promise<string>;
         showOpenDialog?: (options?: any) => Promise<{ canceled: boolean; filePaths: string[] }>;
         showSaveDialog?: (options?: any) => Promise<{ canceled: boolean; filePath?: string }>;
     };
@@ -76,5 +106,11 @@ export interface GravityDockAPI {
 
     image?: {
         decodeNative: (payload: { bytes?: Uint8Array | ArrayBuffer; path?: string; extension?: string }) => Promise<NativeDecodedImage | null>;
+    };
+
+    shell?: {
+        run: (options: ShellRunOptions) => Promise<ShellRunResult>;
+        abort: (nodeId?: string) => Promise<boolean>;
+        onChunk: (callback: (event: ShellChunkEvent) => void) => () => void;
     };
 }

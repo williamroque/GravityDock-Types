@@ -39,4 +39,6 @@ export type CoreIOType =
     | 'core:query-render'
     | 'core:query-render-array'
     | 'core:image'
-    | 'core:image-array';
+    | 'core:image-array'
+    | 'core:document'
+    | 'core:document-array';

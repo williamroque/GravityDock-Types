@@ -28,3 +28,19 @@ export type {
     TRImage,
     ImageRef
 } from './image';
+export type {
+    TextAlign,
+    CalloutKind,
+    DiffMark,
+    DocumentAsset,
+    DocumentWarning,
+    DocumentMeta,
+    Inline,
+    TableCell,
+    TableRow,
+    ListItem,
+    Block,
+    DiffSummary,
+    GDDocument,
+    DocumentRef
+} from './document';
