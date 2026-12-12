@@ -15,6 +15,42 @@ export interface FreeNoteData {
     cells: FreeNoteCellData[];
 }
 
+export type FreeNoteCellInput =
+    | { kind: 'markdown'; raw: string }
+    | { kind: 'image'; image: any; originalName?: string; widthPercent?: number };
+
+export interface CreateFreeNoteInput {
+    title: string;
+    projectId?: string | null;
+    cells?: FreeNoteCellInput[];
+}
+
+export interface AppendFreeNoteCellsOptions {
+    position?: 'append' | 'prepend' | 'index';
+    index?: number;
+    appendToLastMarkdown?: boolean;
+    markdownSeparator?: string;
+}
+
+export interface UpdateFreeNoteCellInput {
+    noteId: string;
+    cellId?: string;
+    cellIndex?: number;
+    cell: FreeNoteCellInput;
+    mode?: 'replace' | 'append-markdown';
+    markdownSeparator?: string;
+}
+
+export interface DeleteFreeNoteCellTarget {
+    cellId?: string;
+    cellIndex?: number;
+}
+
+export interface FreeNoteWriteResult {
+    note: { id: string; title: string; project_id: string | null };
+    cellIds: string[];
+}
+
 export interface NativeDecodedImage {
     width: number;
     height: number;
@@ -101,6 +137,10 @@ export interface GravityDockAPI {
         getRecordById?: (id: string) => Promise<any | null>;
         createRecord?: (templateIdOrAlias: string, projectId: string | null, record: any) => Promise<any>;
         getFreeNote?: (noteId: string) => Promise<FreeNoteData | null>;
+        createFreeNote?: (input: CreateFreeNoteInput) => Promise<FreeNoteWriteResult>;
+        addFreeNoteCells?: (noteId: string, cells: FreeNoteCellInput[], options?: AppendFreeNoteCellsOptions) => Promise<FreeNoteWriteResult>;
+        updateFreeNoteCell?: (input: UpdateFreeNoteCellInput) => Promise<{ cellId: string; noteId: string; kind: string }>;
+        deleteFreeNoteCell?: (noteId: string, target: DeleteFreeNoteCellTarget) => Promise<{ deleted: boolean; cellId?: string }>;
         watchTemplate: (templateIdOrAlias: string, callback: (event: { action: 'created' | 'updated' | 'deleted' | 'changed'; templateId: string; templateAlias?: string; recordId?: string }) => void) => () => void;
     };
 
