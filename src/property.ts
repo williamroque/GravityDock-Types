@@ -1,13 +1,25 @@
+export interface OutputPin {
+    name: string;
+    label?: string;
+    outputType: string;
+}
+
+export interface OutputPinsValue {
+    mode: 'auto' | 'pinned';
+    pins: OutputPin[];
+}
+
 export interface PropertyDefinition {
     name: string;
     label?: string;
     description?: string;
-    type: 'string' | 'number' | 'boolean' | 'text' | 'filepath' | 'expression' | 'js-expression' | 'select' | 'style' | 'button' | 'strict-template' | 'export-template' | 'free-note' | 'project' | 'event-emit' | 'event-listening' | 'interactive-launch';
+    type: 'string' | 'number' | 'boolean' | 'text' | 'filepath' | 'expression' | 'js-expression' | 'select' | 'style' | 'button' | 'strict-template' | 'export-template' | 'free-note' | 'project' | 'event-emit' | 'event-listening' | 'interactive-launch' | 'output-pins';
     styleType?: 'color' | 'size' | 'font' | 'select';
     category?: 'general' | 'style';
     defaultValue: unknown;
     step?: number;
     min?: number;
+    maxAutoOutputs?: number;
     filters?: { name: string; extensions: string[] }[];
     options?: { label: string; value: string | number }[];
     getOptions?: (node: any, state: any, evaluator: any) => { label: string; value: string | number }[];
@@ -28,6 +40,7 @@ export interface OutputDefinition {
     outputType: string;
     inferFromInput?: string;
     inferElementFromInput?: string;
+    outputTypeProperty?: string;
 }
 
 export interface DynamicInputDefinition {
