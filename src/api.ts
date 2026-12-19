@@ -148,6 +148,20 @@ export interface GravityDockAPI {
         decodeNative: (payload: { bytes?: Uint8Array | ArrayBuffer; path?: string; extension?: string }) => Promise<NativeDecodedImage | null>;
     };
 
+    document?: {
+        printHtmlToPdf: (payload: {
+            html: string;
+            path?: string;
+            pageSize?: 'A3' | 'A4' | 'A5' | 'Legal' | 'Letter' | 'Tabloid';
+            landscape?: boolean;
+            preferCSSPageSize?: boolean;
+            displayHeaderFooter?: boolean;
+            headerTemplate?: string;
+            footerTemplate?: string;
+            margins?: { top?: number; bottom?: number; left?: number; right?: number };
+        }) => Promise<Uint8Array>;
+    };
+
     shell?: {
         run: (options: ShellRunOptions) => Promise<ShellRunResult>;
         abort: (nodeId?: string) => Promise<boolean>;
