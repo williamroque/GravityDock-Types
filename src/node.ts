@@ -25,6 +25,8 @@ export interface NodeDefinition {
     typeId: string;
     /** Display name shown on the node header and palette. */
     displayName: string;
+    /** Short human-readable summary of what this node does. */
+    description?: string;
     /** Execution/rendering interface variant. */
     nodeInterface?: 'execute' | 'render' | 'event' | 'interactive' | 'normal';
     /** Palette category and accent color. */
@@ -81,6 +83,7 @@ export interface NodeDefinition {
 export abstract class BaseNode implements NodeDefinition {
     abstract readonly typeId: string;
     abstract readonly displayName: string;
+    readonly description?: string;
     abstract readonly category: NodeCategory;
     readonly nodeInterface: 'execute' | 'render' | 'event' | 'interactive' | 'normal' = 'normal';
     abstract readonly visible: boolean;
