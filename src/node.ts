@@ -225,8 +225,8 @@ export abstract class ExecuteNode extends BaseNode {
  *   readonly inputs = [];
  *   readonly outputs = [];
  *   readonly properties = [];
- *   register(nodeId: string, emit: (id: string) => void) { /* start timer */ }
- *   unregister(nodeId: string) { /* clear timer */ }
+ *   register(nodeId: string, emit: (id: string) => void) { emit(nodeId); }
+ *   unregister(nodeId: string) {}
  * }
  * ```
  */
