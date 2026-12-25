@@ -2,15 +2,33 @@
     "name": "@gravitydock/types",
     "version": "1.6.0",
     "description": "Shared type definitions for Gravity Dock packages",
-    "types": "src/index.ts",
-    "main": "dist/index.js",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        }
+    },
     "files": [
         "dist",
-        "src"
+        "src",
+        "README.md",
+        "LICENSE"
     ],
+    "publishConfig": {
+        "access": "public"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/williamroque/GravityDock-Types.git"
+    },
+    "license": "MIT",
     "scripts": {
         "build": "tsc",
-        "check": "tsc --noEmit"
+        "check": "tsc --noEmit",
+        "prepublishOnly": "npm run build"
     },
     "devDependencies": {
         "typescript": "^5.9.3"
