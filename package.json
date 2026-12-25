@@ -1,7 +1,7 @@
 {
     "name": "@gravitydock/types",
-    "version": "1.6.0",
-    "description": "Shared type definitions for Gravity Dock packages",
+    "version": "1.7.0",
+    "description": "Shared TypeScript definitions, JSDoc references, helpers, and JSON Schemas for Gravity Dock packages and extensions",
     "type": "module",
     "main": "./dist/index.js",
     "types": "./dist/index.d.ts",
@@ -9,11 +9,13 @@
         ".": {
             "types": "./dist/index.d.ts",
             "default": "./dist/index.js"
-        }
+        },
+        "./schemas/*": "./schemas/*.json"
     },
     "files": [
         "dist",
         "src",
+        "schemas",
         "README.md",
         "LICENSE"
     ],

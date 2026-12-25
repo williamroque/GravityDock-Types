@@ -1,12 +1,21 @@
 export type { IOTypeDefinition, CoreIOType } from './io';
-export type { PropertyDefinition, InputDefinition, OutputDefinition } from './property';
-export type { NodeDefinition } from './node';
+export type {
+    OutputPin,
+    OutputPinsValue,
+    PropertyDefinition,
+    InputDefinition,
+    OutputDefinition,
+    DynamicInputDefinition,
+    DynamicOutputDefinition
+} from './property';
+export type { NodeAccentColor, NodeAccentWeight, NodeAccent, NodeCategory, NodeDefinition } from './node';
 export { BaseNode, RenderNode, ExecuteNode, EventNode, InteractiveNode } from './node';
 export type { ThemeVariableDefinition, ThemeSection } from './theme';
 export type { PreviewerDefinition, PreviewerProps } from './preview';
 export type { ExportOptions, ExporterDefinition } from './export';
 export type {
     PackageManifest,
+    PackageSettingDefinition,
     PackagePermission,
     IOTypeRegistration,
     InstalledPackageInfo
@@ -17,7 +26,23 @@ export type {
     DependencyValidationResult
 } from './file';
 export type { RendererDefinition, InteractiveFrontendDefinition } from './registry';
-export type { GravityDockAPI, FreeNoteData, FreeNoteCellData, NativeDecodedImage } from './api';
+export type {
+    GravityDockAPI,
+    FreeNoteData,
+    FreeNoteCellData,
+    FreeNoteCellInput,
+    CreateFreeNoteInput,
+    AppendFreeNoteCellsOptions,
+    UpdateFreeNoteCellInput,
+    DeleteFreeNoteCellTarget,
+    FreeNoteWriteResult,
+    NativeDecodedImage,
+    ShellRunOptions,
+    ShellChunkEvent,
+    ShellRunResult
+} from './api';
+export type { SpaceThemeFile } from './helpers';
+export { defineManifest, defineTheme } from './helpers';
 export type {
     PixelDType,
     PixelBuffer,
