@@ -54,6 +54,14 @@ export type {
     ImageRef
 } from './image';
 export type {
+    DataframeDtype,
+    DataframeRef,
+    DataframeArrowTransfer,
+    DataframeSliceRequest,
+    DataframeSliceResponse
+} from './dataframe';
+export { isDataframeRef, isDataframeArrowTransfer } from './dataframe';
+export type {
     TextAlign,
     CalloutKind,
     DiffMark,

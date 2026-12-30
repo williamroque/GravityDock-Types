@@ -205,6 +205,24 @@ export interface GravityDockAPI {
     progress?: (current: number, total: number, label?: string, detail?: string) => void;
 
     /**
+     * Reports progress updates for a running node evaluation.
+     * @permission none
+     */
+    reportProgress?: (nodeId: string, progress: number, statusText?: string) => void;
+
+    /**
+     * Subscribes to node abort requests from the evaluator engine.
+     * @permission none
+     */
+    onAbortNode?: (callback: (nodeId: string) => void) => () => void;
+
+    /**
+     * Subscribes to deterministic handle-release notifications from the evaluator engine.
+     * @permission none
+     */
+    onReleaseRefs?: (callback: (ids: string[]) => void) => () => void;
+
+    /**
      * Subscribes to node evaluation requests dispatched from the Space runtime.
      * @permission none
      */
@@ -219,6 +237,18 @@ export interface GravityDockAPI {
          * @permission fs:read
          */
         readFile: (path: string, encoding?: string | null) => Promise<any>;
+
+        /**
+         * Reads a file from disk as raw bytes without UTF-8 decoding.
+         * @permission fs:read
+         */
+        readFileBytes?: (path: string) => Promise<Uint8Array>;
+
+        /**
+         * Writes raw binary bytes to a file on disk.
+         * @permission fs:write
+         */
+        writeFileBytes?: (path: string, bytes: Uint8Array) => Promise<void>;
 
         /**
          * Writes text or binary data to a file on disk.
