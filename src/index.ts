@@ -8,7 +8,7 @@ export type {
     DynamicInputDefinition,
     DynamicOutputDefinition
 } from './property';
-export type { NodeAccentColor, NodeAccentWeight, NodeAccent, NodeCategory, NodeDefinition } from './node';
+export type { NodeAccentColor, NodeAccentWeight, NodeAccent, NodeCategory, NodeDefinition, NodeHydrationPolicy, NodeCacheKeySpec } from './node';
 export { BaseNode, RenderNode, ExecuteNode, EventNode, InteractiveNode } from './node';
 export type { ThemeVariableDefinition, ThemeSection } from './theme';
 export type { PreviewerDefinition, PreviewerProps } from './preview';
@@ -53,6 +53,13 @@ export type {
     TRImage,
     ImageRef
 } from './image';
+export type {
+    PackageRef,
+    SerializedRefArtifact,
+    ClipboardPayload,
+    RefProvider
+} from './ref';
+export { isPackageRef, STALE_REF_ERROR_CODE, StaleRefError } from './ref';
 export type {
     DataframeDtype,
     DataframeRef,

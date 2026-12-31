@@ -1,3 +1,5 @@
+import type { PackageRef } from './ref';
+
 /** Horizontal alignment for table columns. */
 export type TextAlign = 'left' | 'center' | 'right' | 'none';
 
@@ -160,13 +162,9 @@ export interface GDDocument {
 }
 
 /** Lightweight handle referencing a host-cached `GDDocument`. */
-export interface DocumentRef {
+export interface DocumentRef extends PackageRef<'core:document'> {
     /** Structural version marker. */
     __documentRef: 1;
-    /** Cache identifier. */
-    id: string;
-    /** Cache epoch token used for invalidation. */
-    epoch: string;
     /** Optional document title. */
     title?: string;
     /** Total block count. */

@@ -1,9 +1,9 @@
+import type { PackageRef } from './ref';
+
 export type DataframeDtype = 'number' | 'string' | 'boolean' | 'date' | 'object' | 'null' | 'mixed';
 
-export interface DataframeRef {
+export interface DataframeRef extends PackageRef<'core:dataframe'> {
     __dfRef: 1;
-    id: string;
-    epoch: string;
     ownerPackageId: string;
     numRows: number;
     numCols: number;

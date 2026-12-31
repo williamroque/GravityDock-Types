@@ -1,3 +1,5 @@
+import type { PackageRef } from './ref';
+
 /** Numeric sample type stored in a `TRImage` pixel buffer. */
 export type PixelDType = 'uint8' | 'uint16' | 'int16' | 'int32' | 'float32' | 'float64';
 
@@ -74,13 +76,9 @@ export interface TRImage {
 }
 
 /** Lightweight handle referencing a host-cached image buffer. */
-export interface ImageRef {
+export interface ImageRef extends PackageRef<'core:image'> {
     /** Structural version marker. */
     __imageRef: 1;
-    /** Cache identifier. */
-    id: string;
-    /** Cache epoch token used for invalidation. */
-    epoch: string;
     /** Image width in pixels. */
     width: number;
     /** Image height in pixels. */

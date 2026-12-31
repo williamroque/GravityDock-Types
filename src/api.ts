@@ -1,3 +1,5 @@
+import type { RefProvider } from './ref';
+
 /** A single cell payload returned when reading a Free Note. */
 export interface FreeNoteCellData {
     /** Unique cell identifier. */
@@ -221,6 +223,12 @@ export interface GravityDockAPI {
      * @permission none
      */
     onReleaseRefs?: (callback: (ids: string[]) => void) => () => void;
+
+    /**
+     * Registers a unified provider for resolving, serializing, releasing, and acting on `PackageRef` handles.
+     * @permission none
+     */
+    registerRefProvider?: (provider: RefProvider) => void;
 
     /**
      * Subscribes to node evaluation requests dispatched from the Space runtime.

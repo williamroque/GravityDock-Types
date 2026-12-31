@@ -19,6 +19,13 @@ export interface NodeCategory {
     packageId?: string;
 }
 
+export type NodeHydrationPolicy = 'manual' | 'lazy' | 'disk-cache';
+
+export interface NodeCacheKeySpec {
+    /** Property names whose file size + mtimeMs are included in the cache fingerprint. */
+    fileProperties?: string[];
+}
+
 /** Contract implemented by all Space graph nodes. */
 export interface NodeDefinition {
     /** Globally unique node type identifier (e.g. `'my-pkg:greet'`). */
@@ -49,6 +56,10 @@ export interface NodeDefinition {
     readonly allowVectorizeAny?: boolean;
     /** Indicates that outputs support rich preview panels. */
     readonly previewable?: boolean;
+    /** Controls whether core may hydrate this node lazily or via disk cache. */
+    readonly hydrationPolicy?: NodeHydrationPolicy;
+    /** Declares inputs included in the cache fingerprint for `disk-cache` nodes. */
+    readonly cacheKey?: NodeCacheKeySpec;
 
     /** Computes active input ports given current node properties and connections. */
     getInputs?(data?: Record<string, unknown>, connections?: any[]): InputDefinition[];
@@ -95,6 +106,8 @@ export abstract class BaseNode implements NodeDefinition {
     readonly dynamicOutputs?: DynamicOutputDefinition;
     readonly allowVectorizeAny?: boolean;
     readonly previewable?: boolean;
+    readonly hydrationPolicy?: NodeHydrationPolicy;
+    readonly cacheKey?: NodeCacheKeySpec;
 
     /** Resolves static and dynamic input ports for this node instance. */
     getInputs(data?: Record<string, unknown>, connections?: any[]): InputDefinition[] {
