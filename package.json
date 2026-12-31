@@ -1,6 +1,6 @@
 {
     "name": "@gravitydock/types",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "description": "Shared TypeScript definitions, JSDoc references, helpers, and JSON Schemas for Gravity Dock packages and extensions",
     "type": "module",
     "main": "./dist/index.js",
